@@ -1,0 +1,13 @@
+PostgreSQL corruption error fix for unexpected chunk number 1 (expected 0) for toast value 29378 in pg_toast_2619
+
+1) First identify the problematic tables by doing a select
+2) find the columns that is causing the problem
+3) find the specific row that is corrupted. Sometimes, it could be a specific column in a row only.
+4) Delete all those problematic rows
+
+If it still does not resolve, the rebuild toast table itself (pg_static table is the toast table in some cases). Here is how to do it:
+--ALTER SYSTEM SET allow_system_table_mods = ON;
+--restart the machine--
+--TRUNCATE TABLE pg_catalog.pg_statistic;
+--ANALYZE;
+--ALTER SYSTEM RESET allow_system_table_mods
